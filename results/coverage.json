@@ -1,0 +1,48 @@
+{
+  "agents": 70,
+  "tools": 527,
+  "distinct_names": 510,
+  "shared_names": 13,
+  "empty_tool_descriptions": 19,
+  "counts": {
+    "tasks": 95,
+    "steps": 268,
+    "mentions": 256,
+    "declared_steps": 268,
+    "declared_tools": 256,
+    "declared_equal": 43,
+    "parsed_equal": 39,
+    "wrong_tool_count": 4,
+    "wrong_step_count": 0,
+    "direct_included": 67,
+    "step_included": 175,
+    "step_unassigned": 58,
+    "positional_included": 90,
+    "direct_ambiguous": 23,
+    "step_ambiguous": 30,
+    "positional_ambiguous": 5,
+    "direct_missing": 5,
+    "step_missing": 5,
+    "positional_missing": 3
+  },
+  "problem_mentions": {
+    "search_papers": 4,
+    "write_file": 18,
+    "trial_references": 1,
+    "fetch": 3,
+    "ddg-search": 1,
+    "execute_command": 1,
+    "get_maven_latest_version": 1,
+    "list_directory": 2,
+    "read_file": 1,
+    "open_document": 1,
+    "add_table": 1
+  },
+  "missing": [
+    "ddg-search",
+    "execute_command",
+    "get_maven_latest_version",
+    "open_document",
+    "trial_references"
+  ]
+}

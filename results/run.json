@@ -1,0 +1,65 @@
+{
+  "python": "3.12.14",
+  "machine": "AMD64",
+  "packages": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.22.2"
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "sha256": {
+    "original_tools.json": "4b6e0600e4429da7264121e07f1afcbeab269a56e111cf1c5a19beea0e689d4e",
+    "all_annotations.json": "0e8db4c5abf4eb0b666f4cc4c1b1bd5cd6b8741ade7abb0fbc51526ae8b058b8",
+    "alignment.csv": "901c7dc472094a42f0338d3c097aefab31c7259b86fefeb826d7117c7587ec3b"
+  },
+  "n_per_type": 527,
+  "k_rrf": 60,
+  "cutoffs": [
+    1,
+    3,
+    5
+  ],
+  "weights": [
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1.5
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1.5,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "unique_query_texts": 241,
+  "bootstrap": {
+    "seed": 42,
+    "draws": 2000,
+    "cluster": "task"
+  },
+  "seconds": {
+    "index_including_concat": 35.6518796000164,
+    "queries": 2.6337697999551892,
+    "matrix_multiply_and_lookup": 0.016616899985820055,
+    "all_evaluations": 2.640395599999465
+  }
+}
