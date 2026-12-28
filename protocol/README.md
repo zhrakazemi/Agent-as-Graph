@@ -1,0 +1,11 @@
+# Evaluation protocol
+
+The benchmark lists steps and tool mentions separately. The alignment is a **project-specific, model-assisted interpretation**, fixed before running retrieval. It is neither an official annotation nor independently adjudicated. Each row has a task UUID, the SHA-256 of the UTF-8 Python JSON serialization of [parsed steps, parsed tool names] with ensure_ascii=False, and one space-separated group per step. Integers are one-based positions in that task's tool list. A plus joins multiple calls. Reuse is allowed. A dash means no clear external tool call. All listed tools must be accounted for. The text of the request, answers and tool definitions are not distributed.
+
+For example, task 470f7ac1… requires calculation before a market cap lookup, so the assigned order is 1 2 4 3. Task 0e3287cb… combines paragraph and image insertion in the document writing step. Generic writing, explanation, summarization or reasoning steps without an identifiable call receive a dash. For a request with both an unknown and a known tool we discard the entire judgment. Ambiguous names are never resolved using the retriever.
+
+- **step** is the primary protocol. Use the annotated step as input and the distinct owners of that step's assigned tools as relevance judgments.
+- **direct** uses the question and all annotated tools. Exclude an entire question on any unresolved owner.
+- **positional** is a sensitivity check only. Pair raw lists of equal parsed length by position, then retain only references with one exact owner. It deliberately tests a fragile alignment assumption.
+
+Primary configuration is the unweighted model from Table 2, using the full catalog, k=60, cosine similarity, and a single global rank over both node types after separate top-N selection. N=527 per type (clipped to the available population) removes candidate truncation as a confound on this small dataset. The seven weight pairs from Table 3 are a descriptive sweep. Do not select the best one as a held-out result. No label, tool list, task ID, category or answer is passed to the retriever. Report macro means across eligible queries. Bootstrap whole tasks with replacement to keep their steps together; use 2,000 replicates and seed 42. Confidence intervals are conditional on the reconstructed labels.
