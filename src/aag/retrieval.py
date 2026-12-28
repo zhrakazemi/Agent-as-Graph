@@ -119,6 +119,26 @@ def _tokens(text: str) -> list[str]:
     return re.findall(r"[^\W_]+", text.casefold())
 
 
+def hierarchical(candidates: list[Candidate], depth: int = 10, limit: int = 5) -> list[str]:
+    """Apply MCP-Zero Eq. 1 with a single query and plain descriptions.
+
+    Notes
+    -----
+    This offline proxy omits LLM-generated requests, server summaries and
+    iterative invocation. Return distinct owners of the top-scoring tools.
+    """
+    servers = [c for c in candidates if c.node.kind == "agent"][:depth]
+    score = {c.node.owner: c.cosine for c in servers}
+    tools = [c for c in candidates if c.node.kind == "tool" and c.node.owner in score]
+
+    def product(c: Candidate) -> float:
+        s, t = score[c.node.owner], c.cosine
+        return s * t * max(s, t)
+
+    ordered = sorted(tools, key=product, reverse=True)
+    return [c.node.owner for c in traverse(ordered, limit)]
+
+
 class BM25:
     """Rank the agent-only corpus with Okapi BM25 and positive smoothed IDF."""
 
