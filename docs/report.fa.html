@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازتولید و نقد Agent-as-a-Graph</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef0;color:#142d40;font:10.8pt/1.94 Tahoma,Arial,sans-serif}
+article{position:relative;background:white;width:210mm;min-height:296.8mm;margin:8mm auto;padding:13mm 16mm 18mm;break-after:page;box-shadow:0 3px 14px #1839451a}
+article:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:9pt;color:#426175}
+header{border-bottom:1px solid #a9c5cc;padding-bottom:2.2mm;margin-bottom:6.5mm}
+header b,footer b{font:600 9.5pt Arial;letter-spacing:1.5px;color:#0b6869}
+footer{position:absolute;bottom:9mm;left:16mm;right:16mm;border-top:1px solid #c5d6dc;padding-top:1.8mm}
+h1,h2,h3{line-height:1.53}
+h1{font-size:22pt;margin:0 0 3mm;color:#12364f}
+h2{font-size:14pt;color:#076967;margin:5.2mm 0 1.5mm}
+h3{font-size:11.5pt;margin:3.5mm 0 .4mm}
+p{margin:0 0 2.4mm}
+b,strong{color:#113754}
+a{color:#006564;text-decoration:underline;text-underline-offset:2px}
+sup{font-size:8pt;line-height:1;vertical-align:super}
+sup a{text-decoration:none}
+.lead{font-size:12pt;line-height:1.88;color:#25475c;margin-bottom:4mm}
+aside{background:#e8f4f2;border-right:3px solid #0a817b;margin:4mm 0 3mm;padding:3mm 4mm}
+.warn{background:#fdf3e7;border-color:#c2782b}
+.ltr,code,pre,bdi,td.num,th.num{direction:ltr;unicode-bidi:isolate}
+code,pre{font:10.3pt/1.48 Consolas,monospace}
+pre{white-space:pre-wrap;text-align:left;background:#f0f5f7;border-radius:4px;padding:3mm 4mm;margin:3mm 0}
+.eq{text-align:center;background:#f0f5f7;font:italic 13pt/1.6 Georgia;padding:2mm;margin:2.5mm 0}
+table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.65;margin:2.6mm 0 3.2mm;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:1.7mm 2.2mm;border-bottom:1px solid #dfe9eb;vertical-align:middle}
+th{background:#163d55;color:white;font-size:9.4pt}
+td.num,th.num{font-family:Arial,sans-serif;text-align:center;white-space:nowrap;font-size:10.2pt}
+tr:nth-child(even){background:#f3f7f8}
+tr.mark{background:#e0f2ec;color:#035956;font-weight:bold}
+.small{font-size:9.3pt;line-height:1.83;color:#466073}
+.tight td,.tight th{padding:1.25mm 1.8mm}
+.caption{color:#617781;font-size:9pt;margin-top:-1.6mm}
+.tag{color:#0a706e;font-weight:bold;font-size:10.3pt}
+#p10 h2{margin:3mm 0 1.5mm}
+#p10 pre{padding:2mm 3mm;margin:1.9mm 0}
+#p10 p:not(.ref){line-height:1.77}
+#p10 .small:last-child{margin-top:2mm}
+#p7 table td{padding-top:1mm;padding-bottom:1mm}
+bdi{white-space:nowrap}
+footer b{direction:ltr;unicode-bidi:isolate}
+.ref{padding:1.1mm 0;border-bottom:1px solid #cbd9df;margin:0;font:10pt/1.5 Arial,sans-serif}
+.bar{height:8px;display:inline-block;background:#087b77;border-radius:1px}
+.bars{width:45%;direction:ltr;text-align:left}
+.wide th,.wide td{font-size:9pt!important;padding:1.55mm 1mm;white-space:nowrap}
+.wide th:first-child,.wide td:first-child{padding-right:2mm}
+@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{margin:0;box-shadow:none}}
+@media screen and (max-width:820px){body{background:white}article{box-shadow:none;margin:0 auto;width:100%;min-height:0;padding:24px 5%}footer{position:static;margin-top:24px}table{display:block;overflow-x:auto}h1{font-size:19pt}pre{overflow-wrap:anywhere}}
+</style><body>
+<article id="p1"><header><span>تحلیل شبکه‌های پیچیده　 /　 یافته‌های اصلی</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>بازتولید و نقد <bdi>Agent-as-a-Graph</bdi></h1>
+
+<p class="lead">آیا بازیابی هم‌زمان ایجنت و ابزار، نسبت به جست‌وجو در ابزارها به‌تنهایی، ایجنت درست را بیشتر پیدا می‌کند؟ در این اجرا، هر دو روش در ۱۴۸ مورد از ۱۷۵ مرحله به پاسخ کامل رسیدند. تفاوت اصلی در ترتیب نتایج بود.</p>
+<p>مقالهٔ نزار و همکاران یک روش بازیابی معرفی می‌کند.<sup><a href="#r1">[۱]</a></sup> این روش از روی متن درخواست، سرورهای مرتبط را در فهرست ابزارها پیدا می‌کند. در آزمایش حاضر هیچ سرور یا ابزار واقعی فراخوانی نشد. بنابراین دربارهٔ موفقیت اجرای وظیفه یا کاهش مصرف توکن نمی‌توان از این امتیازها نتیجه گرفت.</p>
+<h2>مقایسه با همان مدل در جدول ۲ مقاله</h2>
+<table class=""><thead><tr><th>منبع</th><th class="num">Recall@5</th><th class="num">mAP@5</th><th class="num">nDCG@5</th></tr></thead><tbody><tr><td>مقاله، وزن‌های برابر</td><td class="num">0.8000</td><td class="num">0.3300</td><td class="num">0.4500</td></tr>
+<tr class="mark"><td>اجرای محلی، وزن‌های برابر</td><td class="num">0.8457</td><td class="num">0.7718</td><td class="num">0.7904</td></tr>
+<tr><td>اختلاف محلی منهای مقاله</td><td class="num">+0.0457</td><td class="num">+0.4418</td><td class="num">+0.3404</td></tr></tbody></table>
+<p class="small">بازهٔ اطمینان ۹۵٪ بازخوانی محلی، با بازنمونه‌گیری در سطح سؤال، از ۰٫۷۶۴ تا ۰٫۹۱۷ است. این بازه عدم قطعیت ناشی از تفسیر برچسب‌ها را در بر نمی‌گیرد.</p>
+<aside><strong>نتیجهٔ بازتولید</strong>　الگوریتم ۱ و رابطهٔ ۳ پیاده‌سازی شدند. اعداد جدول ۲ دقیقاً تکرار نشدند. برچسب مرحله‌ها بازسازی شده و تعریف محاسباتی بعضی معیارهای مقاله روشن نیست. اختلاف مثبت جدول، شاهدی برای برتری نسخهٔ محلی محسوب نمی‌شود.</aside>
+<h2>سه نکته برای تصمیم پژوهشی</h2>
+<p><b>منطق الگوریتم.</b> با وزن برابر، ترتیب حاصل از شباهت کسینوسی عوض نمی‌شود. نقش پیمایش، تبدیل هر ابزار به مالک آن و جلوگیری از تکرار ایجنت‌هاست.</p>
+<p><b>معماری.</b> فهرست پنج ایجنت دربارهٔ تعداد ابزارهای ارسالی به مدل یا هزینهٔ هماهنگی میان آن‌ها تضمینی نمی‌دهد.</p>
+<p><b>داده و آزمایش.</b> از ۲۶۸ مرحله، ۱۷۵ مورد وارد ارزیابی شدند. در ۱۷۲ مورد فقط یک پاسخ مرتبط وجود دارد. این ویژگی بر تفسیر دقت میانگین و بهرهٔ تنزیل‌یافته اثر می‌گذارد.</p>
+<p class="small">طرح قابل ارائه برای تأیید فاز ۳ در صفحهٔ ۹ آمده است. هیچ‌یک از آزمایش‌های آن در امتیازهای بالا وارد نشده‌اند.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۱ / ۱۰</b></footer></article>
+<article id="p2"><header><span>تحلیل شبکه‌های پیچیده　 /　 تطبیق پیاده‌سازی</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>از متن درخواست تا ایجنت مالک</h1>
+
+<p>واحد خروجی یک شناسهٔ یکتای سرور است. طبق بخش ۳ مقاله، ابزار و ایجنت در یک فضای برداری قرار دارند و فقط یال مالکیت میان آن‌ها تعریف می‌شود.<sup><a href="#r1">[۱]</a></sup></p>
+<table class=""><thead><tr><th>جایگاه در مقاله</th><th>رفتار نسخهٔ محلی</th><th class="num">ماژول</th></tr></thead><tbody><tr><td>بخش ۳٫۱</td><td>ساخت ۷۰ گرهٔ ایجنت، ۵۲۷ گرهٔ ابزار و ۵۲۷ یال از کاتالوگ اصلی</td><td class="num">catalog.py</td></tr>
+<tr><td>بخش ۳٫۱٫۲</td><td>نمایش نام و توضیح گره با یک مدل مشترک، میانگین‌گیری با ماسک و نرمال‌سازی</td><td class="num">encoder.py</td></tr>
+<tr><td>الگوریتم ۱، سطر ۱ و ۲</td><td>انتخاب حداکثر N گره از هر نوع، ادغام بر پایهٔ شباهت کسینوسی و تعیین رتبهٔ سراسری</td><td class="num">retrieval.py</td></tr>
+<tr><td>سطرهای ۳ تا ۷</td><td>اعمال وزن نوع گره و شکستن تساوی به سود رتبهٔ اولیهٔ کوچک‌تر</td><td class="num">rerank</td></tr>
+<tr><td>سطرهای ۸ تا ۱۶</td><td>عبور از ابزار به ایجنت مالک، حفظ نخستین شاهد هر ایجنت و توقف پس از K ایجنت یکتا</td><td class="num">traverse</td></tr>
+<tr><td>بخش ۴</td><td>ارزیابی مرحله‌ای و مستقیم، ثبت خروجی و مقایسه با جدول ۲</td><td class="num">experiment.py</td></tr></tbody></table>
+<h2>تصمیم‌هایی که مقاله باز گذاشته است</h2>
+<p>برای انتخاب کاندیدا، سطر نخست الگوریتم ۱ مبنا قرار گرفت. برای تعیین رتبه، متن بخش ۳٫۳٫۲ ملاک بود. اگر دو شباهت کاملاً برابر باشند، ترتیب ثابت کاتالوگ تعیین‌کننده است. رتبه از یک شروع می‌شود. در اجرای اصلی، <bdi>N = 527</bdi> است تا تمام گره‌ها در نظر گرفته شوند. آزمایش دوم از ۵۰ کاندیدا در هر نوع استفاده می‌کند.</p>
+<div class="eq ltr">s(e) = α<sub>type(e)</sub> / (60 + r(e))</div>
+<p>امتیاز بالا به هر گره تعلق دارد. نخست نتیجه‌ها بر پایهٔ این امتیاز مرتب می‌شوند. سپس حداکثر پنج مالک یکتا باقی می‌ماند. انتخاب پنج گره پیش از حذف تکرارها می‌تواند فهرست ناقصی به دست بدهد.</p>
+<h2>مثال ثبت‌شده در اجرای واقعی</h2>
+<p>در سؤال <code>4de2e9f7</code> از دستهٔ کارهای اداری، مرحلهٔ خواندن اکسل به ابزار <code>excel_read_sheet</code> و سرور <code>excel</code> رسید. مرحلهٔ رسم نمودار با <code>generate_bar_chart</code> به <code>mcp-server-chart</code> رسید. در هر دو مرحله، مالک درست رتبهٔ اول را گرفت. این مثال، نمونهٔ گزارش فازهای یک و دو را با شناسه‌های واقعی تکمیل می‌کند.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۲ / ۱۰</b></footer></article>
+<article id="p3"><header><span>تحلیل شبکه‌های پیچیده　 /　 نقد علمی و الگوریتمی</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>سهم واقعی گراف در رتبه‌بندی</h1>
+
+<p class="lead">با مالکیت یکتای ابزارها، هر مؤلفهٔ گراف یک ایجنت و ابزارهای وابسته به آن است. در این کاتالوگ، گراف ۵۹۷ رأس، ۵۲۷ یال و ۷۰ مؤلفه دارد. مسیر ساختاری میان دو ایجنت مستقل وجود ندارد.</p>
+<h2>۱. امتیاز قوی‌ترین شاهد</h2>
+<p>اگر <bdi>E(a)</bdi> شامل گرهٔ ایجنت <bdi>a</bdi> و همهٔ ابزارهای بازیابی‌شدهٔ آن باشد، ترتیب نهایی الگوریتم ۱ معادل مرتب‌سازی مالکان با امتیاز زیر است. در تساوی نیز رتبهٔ نخستین شاهد ملاک است.</p>
+<div class="eq ltr">S(a) = max { s(e) &nbsp; | &nbsp; e ∈ E(a) }</div>
+<p>علت این هم‌ارزی ساده است. نخستین برخورد با مالک در فهرست مرتب، بالاترین امتیاز آن مالک است. شواهد بعدی کنار گذاشته می‌شوند. در نتیجه سه ابزار مرتبط از یک ایجنت پاداش تجمعی نمی‌گیرند. در عین حال، ایجنت پرابزار فرصت بیشتری برای کسب یک امتیاز بالا دارد. اندازهٔ این سوگیری باید با کنترل درجه و نوع درخواست اندازه‌گیری شود.</p>
+<h2>۲. تفاوت رابطهٔ ۲ و رابطهٔ ۳</h2>
+<p>در ادغام استاندارد، یک موجودیت مشترک می‌تواند از چند فهرست امتیاز جمع کند. در رابطهٔ ۳ هر گره فقط یک نوع و یک رتبه دارد. وقتی وزن‌ها برابرند، تابع امتیاز اکیداً نزولی است. بنابراین تغییر ثابت ۶۰ ترتیب را عوض نمی‌کند. مقایسهٔ واقعی در این حالت، اثر اضافه‌شدن متن گرهٔ ایجنت و پیمایش مالکیت را می‌سنجد.</p>
+<p>در پیاده‌سازی رابطهٔ ۲، ابزارها ابتدا به فهرست یکتای مالکان تبدیل و از نو شماره‌گذاری شدند. سپس امتیاز هر مالک از دو فهرست جمع شد. مقاله روش تبدیل ابزار به موجودیت مشترک را برای این خط پایه مشخص نمی‌کند.</p>
+<aside><b>اثر غیرمنتظرهٔ وزن ۱٫۵</b>　با <bdi>k = 60</bdi>، حتی ایجنت رتبهٔ ۳۱ امتیاز <bdi>1.5 / 91</bdi> می‌گیرد و از ابزار رتبهٔ یک با امتیاز <bdi>1 / 61</bdi> جلو می‌افتد. نسبت ظاهراً کوچک وزن‌ها می‌تواند تعداد زیادی ابزار را از ابتدای فهرست خارج کند.</aside>
+<h2>۳. اثر حذف متن اصلی سؤال</h2>
+<p>در گام «قیمت را پیدا کن» از سؤال <code>3819a831</code> مدل یک ابزار ارز دیجیتال را اول آورد. برچسب مربوط به مرورگر بود. متن گام، فروشگاه و وضعیت مرورگر را مشخص نمی‌کند. بنابراین خطا می‌تواند از مرحله‌بندی ورودی، رتبه‌بندی یا محدودیت مرجع ناشی شود. آزمایش حاضر اثر این سه عامل را از هم جدا نمی‌کند.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۳ / ۱۰</b></footer></article>
+<article id="p4"><header><span>تحلیل شبکه‌های پیچیده　 /　 نقد نرم‌افزار و معماری</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>مرز میان بازیابی و اجرای ایجنت‌ها</h1>
+
+<p>در این پیاده‌سازی هر سرور MCP یک ایجنت قابل بازیابی محسوب می‌شود. در سامانهٔ عملیاتی، سرور ارائه‌دهندهٔ ابزار لزوماً برنامه‌ریز، مدل زبانی یا عامل مستقل نیست. انتخاب سرور به‌تنهایی دسترسی، صحت ورودی و امکان اجرا را تضمین نمی‌کند.</p>
+<table class=""><thead><tr><th>مسئله</th><th>اثر در مقیاس عملیاتی</th><th>کنترل پیشنهادی برای نسخهٔ بعد</th></tr></thead><tbody><tr><td>تغییر کاتالوگ</td><td>ممکن است بردار ذخیره‌شده به ابزار حذف‌شده اشاره کند.</td><td>نسخه‌گذاری هم‌زمان گراف و نمایه، بازسازی بخش تغییرکرده و انتشار اتمی نسخه</td></tr>
+<tr><td>صلاحیت و دسترسی</td><td>بازیابی یک ابزار غیرمجاز جای یک گزینهٔ قابل اجرا را می‌گیرد.</td><td>فیلتر مجوز و دسترس‌پذیری پیش از رتبه‌بندی و بررسی دوباره هنگام اجرا</td></tr>
+<tr><td>هزینهٔ فراخوانی</td><td>پنج سرور می‌توانند تعداد بسیار متفاوتی طرح‌واره به متن مدل اضافه کنند.</td><td>ثبت جداگانهٔ توکن ورودی، خروجی، پیام میان ایجنت‌ها و فراخوانی‌های تکراری</td></tr>
+<tr><td>شکست و تکرار</td><td>اجرای دوبارهٔ یک ابزار تغییردهنده می‌تواند اثر جانبی را تکرار کند.</td><td>زمان‌سنج، سقف تلاش، شناسهٔ یکتای عملیات و مسیر بازگشت مشخص</td></tr>
+<tr><td>مشاهده‌پذیری</td><td>موفقیت بازیابی می‌تواند خطای اجرای ابزار را پنهان کند.</td><td>ثبت مسیر انتخاب، مالک، نسخه، زمان و وضعیت نهایی با حذف دادهٔ حساس</td></tr></tbody></table>
+<h2>هزینهٔ واقعی بخش پیاده‌سازی‌شده</h2>
+<p>برای <bdi>M</bdi> گره و بردارهای <bdi>d</bdi>بعدی، جست‌وجوی دقیق هر پرس‌وجو <bdi>O(Md)</bdi> و مرتب‌سازی کامل آن <bdi>O(M log M)</bdi> زمان می‌گیرد. نمایهٔ اصلی با <bdi>597 × 384</bdi> مقدار ۳۲بیتی، ۹۱۶٬۹۹۲ بایت حافظه برای خود بردارها لازم دارد. این عدد شامل وزن‌های مدل، متن‌ها یا نمایهٔ روش الحاقی نیست.</p>
+<p>در اجرای ثبت‌شده، ساخت دو نمایه ۳۵٫۶۵ ثانیه و بردارسازی ۲۴۱ متن پرس‌وجوی یکتا ۲٫۶۳ ثانیه طول کشید. ضرب ماتریسی و ساخت نگاشت نتایج حدود ۱۷ میلی‌ثانیه بود. این زمان‌ها دسته‌ای و مخصوص این رایانه‌اند. زمان پاسخ یک درخواست آنلاین از آن‌ها به دست نمی‌آید.</p>
+<h2>درس معماری از کارهای مرتبط</h2>
+<p><bdi>MCP-Zero</bdi> ابزار را به درخواست عامل و در چند نوبت کشف می‌کند.<sup><a href="#r4">[۴]</a></sup> <bdi>ScaleMCP</bdi> تغییرات کاتالوگ و افزودن ابزار به حافظه را بررسی می‌کند.<sup><a href="#r5">[۵]</a></sup> <bdi>AgentPrune</bdi> هزینهٔ پیام‌های میان عامل‌ها را هدف می‌گیرد.<sup><a href="#r6">[۶]</a></sup> برای ارزیابی کامل باید هر سه هزینهٔ جست‌وجو، زمینهٔ ورودی و ارتباط میان عامل‌ها را جدا ثبت کرد.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۴ / ۱۰</b></footer></article>
+<article id="p5"><header><span>تحلیل شبکه‌های پیچیده　 /　 ممیزی داده و برچسب‌ها</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>از ۲۶۸ مرحله تا ۱۷۵ ارزیابی</h1>
+
+<p>در نسخهٔ محلی <bdi>LiveMCPBench</bdi>، کاتالوگ اصلی ۷۰ سرور و ۵۲۷ ابزار دارد و با بخش ۴٫۱ مقاله هم‌اندازه است. کاتالوگ جایگزین <code>tools.json</code> فقط ۶۹ سرور و ۵۲۵ ابزار دارد. هر دو فایل بررسی شدند و کاتالوگ اصلی مبنای همهٔ نتایج است.<sup><a href="#r2">[۲]</a></sup></p>
+<table class=""><thead><tr><th>مشاهده</th><th>تعداد</th><th>پیامد</th></tr></thead><tbody><tr><td>نام‌های متمایز ابزار</td><td>۵۱۰</td><td>۱۳ نام بیش از یک مالک دارند. نام ابزار به‌تنهایی شناسهٔ یکتا نیست.</td></tr>
+<tr><td>ابزارهای فاقد توضیح</td><td>۱۹</td><td>در نمایهٔ متنی فقط نام این گره‌ها استفاده شد.</td></tr>
+<tr><td>سؤال‌های با طول برابر دو فهرست</td><td>۳۹ از ۹۵</td><td>فراداده ۴۳ مورد برابر نشان می‌دهد. شمار ابزار در ۴ ردیف با متن فهرست متفاوت است.</td></tr>
+<tr><td>گام‌ها و اشاره‌ها به ابزار</td><td>۲۶۸ و ۲۵۶</td><td>میانگین‌ها به‌ترتیب ۲٫۸۲ و ۲٫۶۹ است. مقاله به‌ترتیب ۲٫۶۸ و ۲٫۸۲ گزارش کرده است.</td></tr></tbody></table>
+<h2>قاعدهٔ نگاشت و حذف</h2>
+<p>فایل <code>protocol/alignment.csv</code> پیش از اجرای مدل، برای هر شناسهٔ سؤال موقعیت ابزارهای متناظر با هر گام را ثبت کرد. این تفسیر را دستیار از متن شرح مراحل و فهرست ابزارها تهیه کرد و داور مستقل آن را بررسی نکرده است. در سؤال <code>470f7ac1</code> مثلاً ترتیب صحیح طبق شرح گام‌ها <bdi>1, 2, 4, 3</bdi> در نظر گرفته شد.</p>
+<table class="tight"><thead><tr><th>وضعیت مرحله</th><th>تعداد</th><th>سیاست</th></tr></thead><tbody><tr class="mark"><td>مالک روشن</td><td>۱۷۵</td><td>ورود به ارزیابی اصلی، از ۹۱ سؤال</td></tr>
+<tr><td>بدون فراخوانی روشن</td><td>۵۸</td><td>حذف از مخرج، از جمله بعضی گام‌های خلاصه‌سازی</td></tr>
+<tr><td>مالک مبهم</td><td>۳۰</td><td>حذف کل گام، حتی اگر یکی از ابزارها مالک روشن داشت</td></tr>
+<tr><td>نام پیدا نشده</td><td>۵</td><td>حذف کل گام و ثبت نام در پروندهٔ ممیزی</td></tr></tbody></table>
+<p class="small">پنج نام ناموجود عبارت‌اند از <code>trial_references</code>، <code>ddg-search</code>، <code>execute_command</code>، <code>get_maven_latest_version</code> و <code>open_document</code>. نام مشترک <code>write_file</code> به‌تنهایی ۱۸ بار در فهرست‌ها آمده است.</p>
+<aside class="warn"><b>محدودیت پوشش</b>　۶۵٫۳٪ از کل مراحل سنجیده شد. حذف موارد مبهم احتمالاً ترکیب دشواری و نوع کارها را تغییر می‌دهد. تعمیم امتیاز به کل ۹۵ سؤال نیازمند داوری مستقل برچسب‌ها و ثبت گزینه‌های جایگزین معتبر است.</aside>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۵ / ۱۰</b></footer></article>
+<article id="p6"><header><span>تحلیل شبکه‌های پیچیده　 /　 نتایج آزمایش اصلی</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>کدام بخش بیشترین تأثیر را داشت؟</h1>
+
+<p>در هر روش، ایجنت‌های پیشنهادی با مجموعهٔ ایجنت‌های مرتبط همان مرحله مقایسه شدند. هر مرحله وزن یکسان دارد. جدول اول، ساختار معیارهای جدول ۱ مقاله را با مدل محلی و روش‌های مقایسهٔ قابل اجرا نشان می‌دهد.</p>
+<table class="tight wide"><thead><tr><th>روش</th><th class="num">R@1</th><th class="num">R@3</th><th class="num">R@5</th><th class="num">mAP@1</th><th class="num">mAP@3</th><th class="num">mAP@5</th><th class="num">D@1</th><th class="num">D@3</th><th class="num">D@5</th></tr></thead><tbody><tr><td>BM25</td><td class="num">.417</td><td class="num">.503</td><td class="num">.543</td><td class="num">.423</td><td class="num">.453</td><td class="num">.463</td><td class="num">.423</td><td class="num">.467</td><td class="num">.484</td></tr>
+<tr><td>فقط ایجنت</td><td class="num">.520</td><td class="num">.657</td><td class="num">.714</td><td class="num">.520</td><td class="num">.579</td><td class="num">.592</td><td class="num">.520</td><td class="num">.599</td><td class="num">.623</td></tr>
+<tr><td>فقط ابزار</td><td class="num">.706</td><td class="num">.791</td><td class="num">.846</td><td class="num">.709</td><td class="num">.747</td><td class="num">.761</td><td class="num">.709</td><td class="num">.759</td><td class="num">.782</td></tr>
+<tr><td>الحاق متن</td><td class="num">.669</td><td class="num">.791</td><td class="num">.829</td><td class="num">.669</td><td class="num">.727</td><td class="num">.735</td><td class="num">.669</td><td class="num">.744</td><td class="num">.759</td></tr>
+<tr><td>سلسله‌مراتبی</td><td class="num">.683</td><td class="num">.751</td><td class="num">.780</td><td class="num">.686</td><td class="num">.713</td><td class="num">.719</td><td class="num">.686</td><td class="num">.724</td><td class="num">.736</td></tr>
+<tr><td>RRF</td><td class="num">.614</td><td class="num">.760</td><td class="num">.811</td><td class="num">.617</td><td class="num">.681</td><td class="num">.693</td><td class="num">.617</td><td class="num">.703</td><td class="num">.724</td></tr>
+<tr class="mark"><td>گراف برابر</td><td class="num">.723</td><td class="num">.803</td><td class="num">.846</td><td class="num">.726</td><td class="num">.760</td><td class="num">.772</td><td class="num">.726</td><td class="num">.772</td><td class="num">.790</td></tr></tbody></table>
+<p class="caption"><bdi>R = Recall</bdi> و <bdi>D = nDCG</bdi>. بازخوانی رتبهٔ سوم یکسان به‌معنی ترتیب یکسان نیست. مقادیر تا سه رقم اعشار گرد شده‌اند.</p>
+<h2>فاصله از روش‌های پایه</h2>
+<p>گراف نسبت به جست‌وجوی فقط ایجنت، ۱۳٫۱۴ واحد درصد بازخوانی بیشتری در پنج رتبهٔ اول داشت. بازهٔ ۹۵٪ بوت‌استرپ زوجی این اختلاف از ۶٫۶۹ تا ۱۹٫۸۲ واحد درصد بود. اختلاف با روش الحاق متن ۱٫۷۱ واحد درصد بود و بازهٔ آن از منفی ۱٫۴۳ تا مثبت ۵٫۰۹ عبور کرد. بنابراین برتری نسبت به الحاق متن قطعی نیست.</p>
+<p>بین روش فقط ابزار و گراف، فهرست مرتب پنج‌تایی در ۲۱ گام و رتبهٔ اول در ۴ گام فرق داشت. در هیچ مرحله‌ای گراف در پنج رتبهٔ اول مالک مرتبط جدیدی پیدا نکرد. ۸۲۷ مورد از ۸۷۵ جایگاه گراف از مسیر ابزار و ۴۸ مورد از گرهٔ مستقیم ایجنت آمدند. بین ۱۵۱ جایگاه مرتبط، این تعداد به‌ترتیب ۱۳۸ و ۱۳ بود.</p>
+<h2>حساسیت به تعریف نمونه</h2>
+<table class="tight"><thead><tr><th>پروتکل گراف با وزن برابر</th><th class="num">پرس‌وجو</th><th class="num">سؤال</th><th class="num">Recall@5</th><th class="num">mAP@5</th><th class="num">nDCG@5</th></tr></thead><tbody><tr class="mark"><td>گام‌های نگاشت‌شده</td><td class="num">175</td><td class="num">91</td><td class="num">.846</td><td class="num">.772</td><td class="num">.790</td></tr>
+<tr><td>پرسش مستقیم، همهٔ مالکان روشن</td><td class="num">67</td><td class="num">67</td><td class="num">.736</td><td class="num">.571</td><td class="num">.634</td></tr>
+<tr><td>اتصال هم‌شماره، طول برابر</td><td class="num">90</td><td class="num">37</td><td class="num">.878</td><td class="num">.809</td><td class="num">.826</td></tr></tbody></table>
+<p class="small">پروتکل سوم عمداً یک فرض ساده و خطاپذیر را آزمایش می‌کند. مجموعهٔ نمونه‌ها یکسان نیست، پس افت یا افزایش امتیاز در این جدول را نمی‌توان صرفاً به شیوهٔ پرسیدن نسبت داد.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۶ / ۱۰</b></footer></article>
+<article id="p7"><header><span>تحلیل شبکه‌های پیچیده　 /　 وزن‌دهی و تحلیل خطا</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>تأکید بیشتر بر ایجنت چه هزینه‌ای داشت؟</h1>
+
+<p>هفت نسبت جدول ۳ با ثابت ۶۰ و همان رتبه‌های پایه تکرار شد. ستون آخر بازخوانی گزارش‌شده در مقاله با مدل دیگری است. برای مقایسهٔ روش‌ها در یک مدل، سه ستون میانی گراف و ستون ادغام استاندارد ملاک‌اند.</p>
+<table class="tight"><thead><tr><th class="num">وزن ایجنت و ابزار</th><th class="num">گراف R@5</th><th class="num">گراف mAP@5</th><th class="num">گراف D@5</th><th class="num">RRF R@5</th><th class="num">مقاله R@5</th></tr></thead><tbody><tr><td class="num">1 : 3</td><td class="num">.846</td><td class="num">.761</td><td class="num">.782</td><td class="num">.831</td><td class="num">.80</td></tr>
+<tr><td class="num">1 : 2</td><td class="num">.846</td><td class="num">.761</td><td class="num">.782</td><td class="num">.837</td><td class="num">.80</td></tr>
+<tr><td class="num">1 : 1.5</td><td class="num">.846</td><td class="num">.761</td><td class="num">.782</td><td class="num">.829</td><td class="num">.80</td></tr>
+<tr class="mark"><td class="num">1 : 1</td><td class="num">.846</td><td class="num">.772</td><td class="num">.790</td><td class="num">.811</td><td class="num">.83</td></tr>
+<tr><td class="num">1.5 : 1</td><td class="num">.817</td><td class="num">.674</td><td class="num">.711</td><td class="num">.791</td><td class="num">.85</td></tr>
+<tr><td class="num">2 : 1</td><td class="num">.757</td><td class="num">.629</td><td class="num">.662</td><td class="num">.786</td><td class="num">.82</td></tr>
+<tr><td class="num">3 : 1</td><td class="num">.726</td><td class="num">.600</td><td class="num">.632</td><td class="num">.763</td><td class="num">.76</td></tr></tbody></table>
+<p>وزن <bdi>1.5 : 1</bdi> که روی <bdi>ada-002</bdi> در مقاله بهترین بود، در اجرای محلی بازخوانی را ۲٫۸۶ واحد درصد نسبت به وزن برابر کاهش داد. بازهٔ زوجی اختلاف از منفی ۵٫۲۲ تا منفی ۰٫۸۳ واحد درصد بود. این بررسی توصیفی است و برای مقایسه‌های متعدد اصلاح نشده است.</p>
+<p>با <bdi>N = 50</bdi> هیچ‌یک از فهرست‌های پنج‌تایی گراف بدون وزن در ۱۷۵ مرحله تغییر نکرد. برای <bdi>2 : 1</bdi> بازخوانی از ۰٫۷۵۷ به ۰٫۷۱۴ رسید. بنابراین گزارش عمق کاندیدا برای مقایسهٔ نسخه‌های وزن‌دار اهمیت دارد.</p>
+<h2>بازخوانی گراف بدون وزن در دسته‌های مختلف</h2>
+<table class="tight"><thead><tr><th>دسته</th><th class="num">تعداد مرحله</th><th class="num">بازخوانی</th><th class="bars"></th></tr></thead><tbody><tr><td>سبک زندگی</td><td class="num">15</td><td class="num">1.000</td><td class="bars"><span class="bar" style="width:100%;"></span></td></tr>
+<tr><td>سفر</td><td class="num">34</td><td class="num">.971</td><td class="bars"><span class="bar" style="width:97.1%;"></span></td></tr>
+<tr><td>مالی</td><td class="num">29</td><td class="num">.931</td><td class="bars"><span class="bar" style="width:93.1%;"></span></td></tr>
+<tr><td>اداری</td><td class="num">50</td><td class="num">.900</td><td class="bars"><span class="bar" style="width:90%;"></span></td></tr>
+<tr><td>سرگرمی</td><td class="num">27</td><td class="num">.815</td><td class="bars"><span class="bar" style="width:81.5%;"></span></td></tr>
+<tr><td>خرید</td><td class="num">20</td><td class="num">.300</td><td class="bars"><span class="bar" style="width:30%;background:#b35f25"></span></td></tr></tbody></table>
+<p>از ۲۷ مرحله‌ای که هیچ ایجنت درست در پنج رتبهٔ اول نداشتند، ۱۴ مورد به خرید مربوط بود. دو سؤال با مراحل تقریباً تکراری مرورگر، هشت خطا ساختند. بررسی خطا در سطح سؤال و گروه‌بندی الگوهای تکراری برای آزمایش بعدی ضروری است.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۷ / ۱۰</b></footer></article>
+<article id="p8"><header><span>تحلیل شبکه‌های پیچیده　 /　 تطبیق ادعاهای مقاله</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>چرا امتیازها دقیقاً منطبق نمی‌شوند؟</h1>
+
+<p>برای مقایسه با مقاله، نسخهٔ اول مورخ ۲۲ نوامبر ۲۰۲۵ مبناست.<sup><a href="#r1">[۱]</a></sup> جدول زیر میان آزمایش قابل مقایسه و سایر اعداد منتشرشده تمایز می‌گذارد. ستون‌های عددی این جدول از مقاله‌اند.</p>
+<table class="tight"><thead><tr><th class="num">مدل جدول ۲</th><th class="num">Recall@5</th><th class="num">mAP@5</th><th class="num">nDCG@5</th><th>اجرای این پروژه</th></tr></thead><tbody><tr><td class="num">Vertex text-embedding-005</td><td class="num">.87</td><td class="num">.36</td><td class="num">.48</td><td>اجرا نشد</td></tr>
+<tr><td class="num">Gemini-embedding-001</td><td class="num">.86</td><td class="num">.37</td><td class="num">.49</td><td>اجرا نشد</td></tr>
+<tr><td class="num">Titan text v2</td><td class="num">.85</td><td class="num">.35</td><td class="num">.47</td><td>اجرا نشد</td></tr>
+<tr><td class="num">Titan text v1</td><td class="num">.85</td><td class="num">.36</td><td class="num">.48</td><td>اجرا نشد</td></tr>
+<tr><td class="num">OpenAI ada-002</td><td class="num">.83</td><td class="num">.39</td><td class="num">.50</td><td>اجرا نشد</td></tr>
+<tr><td class="num">OpenAI 3-small</td><td class="num">.87</td><td class="num">.36</td><td class="num">.49</td><td>اجرا نشد</td></tr>
+<tr><td class="num">OpenAI 3-large</td><td class="num">.87</td><td class="num">.38</td><td class="num">.50</td><td>اجرا نشد</td></tr>
+<tr class="mark"><td class="num">all-MiniLM-L6-v2</td><td class="num">.80</td><td class="num">.33</td><td class="num">.45</td><td>صفحهٔ ۱</td></tr></tbody></table>
+<h2>سه نکته برای خواندن جدول‌ها</h2>
+<p><b>برش رتبه.</b> عنوان جدول ۱ اعداد ۱، ۵، ۱۰ را معرفی می‌کند، ولی سرستون‌ها و بخش ۴٫۱ از ۱، ۳، ۵ استفاده می‌کنند. پیاده‌سازی از سرستون‌ها و بخش روش ارزیابی پیروی می‌کند.</p>
+<p><b>تنظیم وزن.</b> بخش ۴٫۲ از وزن برابر صحبت می‌کند و بازخوانی ۰٫۸۳ و <bdi>nDCG@5</bdi> برابر ۰٫۴۶ را گزارش می‌دهد. ردیف گراف جدول ۱ به‌ترتیب ۰٫۸۵ و ۰٫۴۷ دارد که با ردیف وزن <bdi>1.5 : 1</bdi> جدول ۳ هم‌خوان است. برای همان مدل با وزن برابر، جدول ۲ مقدار ۰٫۵۰ را برای معیار دوم ثبت کرده است.</p>
+<p><b>مبنای بهبود.</b> در جدول ۱، رشد بازخوانی از ۰٫۷۴ به ۰٫۸۵ برابر ۱۱ واحد درصد یا ۱۴٫۹٪ رشد نسبی است. برای <bdi>nDCG</bdi> رشد ۰٫۴۱ به ۰٫۴۷ معادل ۱۴٫۶٪ است. روش‌های مرجع این دو عدد به‌ترتیب <bdi>ScaleMCP</bdi> و <bdi>MCP-Zero</bdi> هستند.</p>
+<aside class="warn"><b>یک آزمون سازگاری.</b> اگر رتبهٔ اول مرتبط باشد، سهم آن در <bdi>AP@5</bdi> حداقل <bdi>1 / |G|</bdi> است. در <bdi>nDCG@5</bdi> هم مخرج ایده‌آل حداکثر <bdi>|G|</bdi> است. پس با برچسب دودویی، نمونه‌های یکسان و تعریف صفحهٔ ۱۰، هر دو میانگین باید حداقل برابر <bdi>Recall@1</bdi> باشند. اعداد ۰٫۳۵ و ۰٫۴۷ جدول ۱ کمتر از ۰٫۵۳ هستند. تعیین علت به کد محاسبه و برچسب‌های نویسندگان نیاز دارد.</aside>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۸ / ۱۰</b></footer></article>
+<article id="p9"><header><span>تحلیل شبکه‌های پیچیده　 /　 پیشنهاد فاز سوم برای تأیید</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>انتخاب ابزار و ایجنت با سقف توکن</h1>
+
+<p class="lead">آیا می‌توان با بودجهٔ ثابت برای معرفی ابزارها، نیازهای بیشتری از یک درخواست چندمرحله‌ای را پوشش داد و از تکرار توضیح ابزارهای مشابه کاست؟</p>
+<p><b>انگیزه.</b> یک ایجنت در این کاتالوگ تا ۳۵ ابزار دارد. دو فهرست پنج‌ایجنتی ممکن است حجم متن بسیار متفاوتی بسازند. پیشنهاد این است که همراه هر ایجنت، فقط زیرمجموعهٔ ابزارهای لازم برای گام‌های درخواست انتخاب شود. الهام از کشف تدریجی ابزار و تخصیص محدود منابع است.<sup><a href="#r4">[۴]</a></sup> <sup><a href="#r7">[۷]</a></sup></p>
+<h2>صورت‌بندی گرافی پیشنهادی</h2>
+<p>به گراف مالکیت، گره‌های گام و یال‌های وزن‌دار گام به ابزار افزوده می‌شوند. وزن <bdi>wᵢₜ</bdi> شباهت غیرمنفی متن گام و ابزار است و از برچسب پاسخ استفاده نمی‌کند. برای مجموعهٔ ابزارهای منتخب <bdi>S</bdi>، هزینهٔ معرفی هر مالک فقط یک‌بار و هزینهٔ طرح‌وارهٔ هر ابزار به‌صورت جدا محاسبه می‌شود.</p>
+<div class="eq ltr">maximize &nbsp; F(S) = ∑<sub>i</sub> max<sub>t ∈ S</sub> w<sub>it</sub><br>
+C(S) = ∑<sub>a ∈ owners(S)</sub> c<sub>a</sub> + ∑<sub>t ∈ S</sub> c<sub>t</sub> ≤ B &nbsp; , &nbsp; |owners(S)| ≤ 5</div>
+<p>پوشش مجموعهٔ تهی صفر است. در هر دور، از بین گزینه‌های درون بودجه، ابزاری انتخاب می‌شود که بیشترین افزایش پوشش به ازای توکن افزوده را داشته باشد. متن واقعی پس از سریال‌سازی دوباره شمارش می‌شود. در صورت نبود گزینهٔ مجاز با سود مثبت، انتخاب متوقف می‌شود. برای هزینه‌های مشترک مالک، تضمین بهینگی روش حریصانه فرض نمی‌شود.</p>
+<h2>طرح آزمایش و معیار تصمیم</h2>
+<table class="tight"><thead><tr><th>جزء</th><th>پیشنهاد قابل تغییر پیش از اجرا</th></tr></thead><tbody><tr><td>مقایسه</td><td>گراف پایه با افزودن ابزارها به ترتیب رتبه، روش فقط ابزار و روش پیشنهادی، با کاندیداها و بودجهٔ یکسان</td></tr>
+<tr><td>بودجه</td><td>۵۱۲، ۱۰۲۴ و ۲۰۴۸ توکن با توکنایزر ثابت مدل مقصد، با احتساب نام، توضیح و طرح‌وارهٔ ورودی</td></tr>
+<tr><td>کنترل</td><td>تفکیک سؤال‌ها و الگوهای تکراری پیش از تنظیم پارامتر، آزمون حذف هزینهٔ مالک و حذف پوشش چندگامی</td></tr>
+<tr><td>پذیرش پیشنهادی</td><td>کاهش حداقل ۲۰٪ میانهٔ توکن معرفی ابزار نسبت به گراف پایه، با افت حداکثر ۲ واحد درصد در بازخوانی ابزارهای مرجع. گزارش بازهٔ زوجی و سهم عبور از سقف</td></tr></tbody></table>
+<p class="small">این صفحه پیشنهاد پژوهشی است و هنوز پیاده‌سازی نشده است. نوآوری نسبت به کارهای پیشین نیازمند بررسی تکمیلی است. موفقیت واقعی وظیفه، زمان انتظار و توکن‌های تولیدشده فقط با آزمایش اجرایی جداگانه سنجیده می‌شوند.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۰۹ / ۱۰</b></footer></article>
+<article id="p10"><header><span>تحلیل شبکه‌های پیچیده　 /　 قابلیت تکرار و منابع</span><b dir="ltr">AGENT AS A GRAPH</b></header>
+<h1>راهنمای بازبینی مستقل</h1>
+
+<h2>تعریف معیارها</h2>
+<p>برای فهرست <bdi>L</bdi> و مجموعهٔ مرجع غیرتهی <bdi>G</bdi>، متغیر <bdi>yᵢ</bdi> حضور شناسهٔ رتبهٔ <bdi>i</bdi> در مرجع را نشان می‌دهد. <bdi>Pᵢ</bdi> سهم نتایج مرتبط تا همان رتبه است. تعریف زیر از گزارش فازهای یک و دو گرفته شده و برای هر پرس‌وجو جداگانه محاسبه می‌شود. برای <bdi>mAP</bdi> میانگین حسابی <bdi>AP</bdi> گرفته می‌شود.</p>
+<pre dir="ltr">Recall@K = Σ yᵢ / |G|           AP@K = Σ (Pᵢ × yᵢ) / min(K, |G|)
+DCG@K = Σ yᵢ / log₂(i + 1)     nDCG@K = DCG@K / ideal DCG@K</pre>
+<p>هر یک از ۹۱ سؤال یک خوشه است. در ۲۰۰۰ تکرار با بذر ۴۲، سؤال‌ها با جایگذاری نمونه‌گیری و همهٔ گام‌های واجد شرایط هر سؤال با هم وارد محاسبه شدند. صدک‌های ۲٫۵ و ۹۷٫۵ مرزهای بازه را می‌سازند. برای مقایسه، اختلاف دو روش روی همان نمونه‌ها محاسبه شد.</p>
+<h2>تکرار از ریشهٔ مخزن</h2>
+<pre dir="ltr">uv sync --locked
+uv run --frozen aag download
+uv run --frozen aag evaluate --out runs/local
+uv run --frozen aag evaluate --n 50 --out runs/n50
+uv run --frozen pytest -q</pre>
+<p class="small">داده مطابق راهنمای مخزن در پوشهٔ هم‌سطح قرار می‌گیرد. مدل ۳۸۴بعدی با سقف ۲۵۶ واحد متنی و تجمیع میانگین اجرا شد.<sup><a href="#r3">[۳]</a></sup> مشخصات داده و نسخه‌ها در <code>results/run.json</code> ثبت شده‌اند. آزمایش دوم با پیکربندی اصلی، همان پیش‌بینی‌ها و معیارها را تولید کرد. آزمون مستقل، ۵۱۳ مقدار جدول را از روی فهرست‌های رتبه‌بندی بررسی کرد.</p>
+<h2>منابع و حدود مقایسه</h2>
+<div class="ltr">
+<p class="ref" id="r1">[1] Nizar et al. (2025). <a href="https://arxiv.org/abs/2511.18194v1">Agent-as-a-Graph</a>. Algorithm 1, §§3–4, Tables 1–3.</p>
+<p class="ref" id="r2">[2] Mo et al. <a href="https://arxiv.org/abs/2508.01780">LiveMCPBench</a>. <a href="https://github.com/icip-cas/LiveMCPBench">Benchmark repository and annotations</a>.</p>
+<p class="ref" id="r3">[3] Sentence Transformers. <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2 model card</a>.</p>
+<p class="ref" id="r4">[4] Fei et al. (2025). <a href="https://arxiv.org/abs/2506.01056">MCP-Zero</a>. Hierarchical Vector Routing, Eq. 1.</p>
+<p class="ref" id="r5">[5] Lumer et al. (2025). <a href="https://arxiv.org/abs/2505.06416">ScaleMCP</a>. Tool document representations and synchronization.</p>
+<p class="ref" id="r6">[6] <a href="https://arxiv.org/abs/2410.02506">Cut the Crap</a>. AgentPrune and communication redundancy in multi-agent systems.</p>
+<p class="ref" id="r7">[7] <a href="https://arxiv.org/abs/2605.20485">ZEBRA</a>. Budgeted resource allocation for LLM orchestration.</p>
+</div>
+<p class="small">در آزمایش محلی، روش سلسله‌مراتبی از امتیاز رابطهٔ ۱ منبع ۴ برای ده سرور اول و روش الحاق از متن سرور و ابزار استفاده می‌کند. هیچ‌یک کل چرخهٔ تعاملی منابع ۴ و ۵ را اجرا نمی‌کند.</p>
+<footer><span>بازتولید محلی　 /　 <bdi>LiveMCPBench · MiniLM</bdi></span><b>۱۰ / ۱۰</b></footer></article>
+</body></html>
