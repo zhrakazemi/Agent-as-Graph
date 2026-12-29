@@ -10,7 +10,40 @@ A Python 3.12 reproduction of [Nizar et al., Agent-as-a-Graph, v1](https://arxiv
 | Local aligned steps | 0.8457 | 0.7718 | 0.7904 |
 | Local minus paper | +0.0457 | +0.4418 | +0.3404 |
 
-See the [Persian report and phase 3 proposal](docs/report.fa.html) (open the downloaded HTML in a browser), [evaluation protocol](protocol/README.md), [main results](results/metrics.csv), [coverage](results/coverage.json) and [N=50 check](results/metrics-n50.csv). No phase 3 algorithm is enabled.
+See the [Persian report and phase 3 proposal](docs/report.fa.html) (open the downloaded HTML in a browser), [evaluation protocol](protocol/README.md), [main results](results/metrics.csv), [coverage](results/coverage.json) and [N=50 check](results/metrics-n50.csv). The original step-level evaluation remains unchanged.
+
+## First extension — tool intent enrichment
+
+This branch adapts query-shot intent fusion from [QS-Graph](https://arxiv.org/abs/2612.04768).
+Only training requests that used a tool contribute to its history. Each request counts once per tool.
+Spherical clustering starts with one center and adds the least covered example until
+mean best cosine reaches 0.8 or five centers are used. Normalize the sum of each
+center and its tool vector. At inference, average the resulting cosine similarities
+with weights proportional to cluster size times exp(cosine / 0.1).
+Agents and unseen tools retain plain cosine. The original owner traversal selects five distinct servers.
+
+For the whole-request comparison, use the Live files below and place MCP-Atlas at
+`../data/MCP-Atlas.parquet`. Run from the repository root with the pinned MiniLM files.
+
+```sh
+uv sync --locked --extra atlas
+uv run --frozen aag download
+uv run --frozen --extra atlas python -m aag.intent_eval live atlas
+```
+
+The fixed five-fold assignments in [the split manifest](protocol/intent-folds.json)
+follow sorted task IDs. Training and evaluation share neither exact reference teams
+nor request pairs with cosine at least 0.85. Predictions go to `runs/intent/`.
+The historical pilot used these same folds, so these are exploratory results.
+
+| Whole requests | Method | Complete team@5 | Recall@5 | nDCG@5 |
+|---|---|---:|---:|---:|
+| Live (67 direct) | Baseline | 62.69% | 73.63% | 63.38% |
+| Live (67 direct) | Intent | 71.64% | 79.60% | 71.15% |
+| Atlas (500) | Baseline | 9.00% | 38.68% | 36.09% |
+| Atlas (500) | Intent | 23.80% | 59.65% | 58.51% |
+
+These scores measure server retrieval per request. The step-level numbers above use different targets.
 
 ## Run
 
