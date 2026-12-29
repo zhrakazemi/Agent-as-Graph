@@ -14,6 +14,8 @@ See the [Persian report and phase 3 proposal](docs/report.fa.html) (open the dow
 
 ## First extension — tool intent enrichment
 
+[راهنمای فارسی روش، مثال عددی و بازتولید آزمایش](docs/intent.fa.md)
+
 This branch adapts query-shot intent fusion from [QS-Graph](https://arxiv.org/abs/2612.04768).
 Only training requests that used a tool contribute to its history. Each request counts once per tool.
 Spherical clustering starts with one center and adds the least covered example until
